@@ -1,0 +1,84 @@
+---
+// Ana sayfadaki küçük kart: web sitesi hizmetine giden kapı
+// Bilerek küçük tutuldu, portfolyonun önüne geçmesin
+---
+
+<a class="hizmet-karti" href="/hizmetler">
+  <span class="hizmet-karti__ikon" aria-hidden="true">&lt;/&gt;</span>
+  <span class="hizmet-karti__metin">
+    <strong>İşletmeniz için web sitesi</strong>
+    <span>Küçük işletmelere hızlı ve mobil uyumlu siteler de hazırlıyorum.</span>
+  </span>
+  <span class="hizmet-karti__ok" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .hizmet-karti {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    max-width: 30rem;
+    margin-top: 2rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--cizgi);
+    border-radius: var(--yaricap);
+    background: var(--beyaz);
+    color: var(--yazi);
+    text-decoration: none;
+    transition: border-color var(--gecis), transform var(--gecis);
+  }
+
+  .hizmet-karti:hover {
+    border-color: var(--yaprak);
+    transform: translateY(-2px);
+  }
+
+  .hizmet-karti__ikon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    background: var(--nane);
+    font-family: var(--font-kod);
+    font-size: 0.85rem;
+    color: var(--yaprak-koyu);
+  }
+
+  .hizmet-karti__metin {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--yazi-ikincil);
+  }
+
+  .hizmet-karti__metin strong {
+    font-size: 0.95rem;
+    color: var(--yazi);
+  }
+
+  .hizmet-karti__ok {
+    margin-left: auto;
+    color: var(--yaprak-koyu);
+    transition: transform var(--gecis);
+  }
+
+  .hizmet-karti:hover .hizmet-karti__ok {
+    transform: translateX(3px);
+  }
+
+  /* Hareket azaltmayı seçenler için kayma efektlerini kapat */
+  @media (prefers-reduced-motion: reduce) {
+    .hizmet-karti,
+    .hizmet-karti__ok {
+      transition: none;
+    }
+
+    .hizmet-karti:hover,
+    .hizmet-karti:hover .hizmet-karti__ok {
+      transform: none;
+    }
+  }
+</style>

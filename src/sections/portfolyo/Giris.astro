@@ -1,0 +1,163 @@
+---
+// Portfolyo ana sayfasının ilk bölümü: kimim, yönüm, bağlantılarım ve küçük hizmet kartı
+import { profil } from '../../data/profil'
+import HizmetKarti from '../../components/HizmetKarti.astro'
+
+// Boş bırakılan bağlantılar gösterilmez
+const baglantilar = [
+  { ad: 'GitHub', adres: profil.baglantilar.github },
+  { ad: 'LinkedIn', adres: profil.baglantilar.linkedin },
+].filter((b) => b.adres)
+---
+
+<section class="giris" aria-labelledby="giris-baslik">
+  <div class="kapsayici giris__ic">
+    <div class="giris__metin">
+      <p class="giris__ust">&lt;{profil.unvan} /&gt;</p>
+
+      <h1 id="giris-baslik">{profil.ad}</h1>
+
+      <p class="giris__odak">{profil.odak}</p>
+
+      <p class="giris__ozet">{profil.ozet}</p>
+
+      <div class="giris__butonlar">
+        <a class="buton buton--birincil" href="#projeler">Projelerim</a>
+        <a class="buton buton--ikincil" href="#iletisim">İletişime geç</a>
+      </div>
+
+      {
+        baglantilar.length > 0 && (
+          <ul class="giris__baglantilar">
+            {baglantilar.map((b) => (
+              <li>
+                <a href={b.adres} target="_blank" rel="noopener noreferrer">
+                  {b.ad}
+                  <span aria-hidden="true"> ↗</span>
+                  <span class="gorunmez"> (yeni sekmede açılır)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <HizmetKarti />
+    </div>
+
+    <!-- Dekoratif kod kartı: ekran okuyucu atlar, bilgiler soldaki metinde zaten var -->
+    <div class="giris__kart" aria-hidden="true">
+      <pre><code><span class="k-anahtar">const</span> <span class="k-ad">sema</span> = &#123;
+  <span class="k-ozellik">unvan</span>: <span class="k-deger">"{profil.unvan}"</span>,
+  <span class="k-ozellik">yigin</span>: [<span class="k-deger">".NET"</span>, <span class="k-deger">"React"</span>, <span class="k-deger">"MSSQL"</span>],
+  <span class="k-ozellik">odak</span>: <span class="k-deger">"siber güvenlik"</span>,
+  <span class="k-ozellik">konum</span>: <span class="k-deger">"{profil.konum}"</span>,
+&#125;</code></pre>
+    </div>
+  </div>
+</section>
+
+<style>
+  .giris {
+    padding-block: 4rem 5rem;
+  }
+
+  .giris__ic {
+    display: grid;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .giris__ust {
+    margin-bottom: 1rem;
+    font-family: var(--font-kod);
+    font-size: 0.9rem;
+    color: var(--yaprak-koyu);
+  }
+
+  .giris h1 {
+    margin-bottom: 0.25em;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .giris__odak {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--yaprak-koyu);
+  }
+
+  .giris__ozet {
+    max-width: 56ch;
+    font-size: 1.1rem;
+    color: var(--yazi-ikincil);
+  }
+
+  .giris__butonlar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .giris__baglantilar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .giris__baglantilar a {
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .giris__baglantilar a:hover {
+    text-decoration: underline;
+  }
+
+  /* Koyu zeminli kod kartı: hizmet sayfasındaki kartla aynı dil */
+  .giris__kart {
+    overflow-x: auto;
+    padding: 2rem;
+    border-radius: 20px;
+    background: var(--orman);
+    box-shadow: 0 24px 48px -24px rgb(15 61 46 / 0.5);
+  }
+
+  .giris__kart pre {
+    margin: 0;
+    font-family: var(--font-kod);
+    font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+    line-height: 1.8;
+    color: var(--beyaz);
+  }
+
+  .k-anahtar {
+    color: #a9cdba;
+  }
+
+  .k-ad {
+    color: var(--filiz);
+  }
+
+  .k-ozellik {
+    color: #a9cdba;
+  }
+
+  .k-deger {
+    color: #ffe08a;
+  }
+
+  /* Geniş ekranda metin solda, kart sağda */
+  @media (min-width: 960px) {
+    .giris {
+      padding-block: 6rem 7rem;
+    }
+
+    .giris__ic {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+</style>

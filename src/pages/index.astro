@@ -1,24 +1,17 @@
 ---
-// Ana sayfa: tüm bölümler sırayla
+// Ana sayfa: kişisel portfolyo
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Header from '../components/Header.astro'
-import Hero from '../sections/Hero.astro'
-import Hizmetler from '../sections/Hizmetler.astro'
-import Portfoy from '../sections/Portfoy.astro'
-import Surec from '../sections/Surec.astro'
-import Iletisim from '../sections/Iletisim.astro'
+import Giris from '../sections/portfolyo/Giris.astro'
 import Footer from '../components/Footer.astro'
+import { profil } from '../data/profil'
 ---
 
-<BaseLayout>
+<BaseLayout baslik={`${profil.ad} – ${profil.unvan}`} aciklama={profil.ozet}>
   <Header />
 
   <main id="icerik">
-    <Hero />
-    <Hizmetler />
-    <Portfoy />
-    <Surec />
-    <Iletisim />
+    <Giris />
   </main>
 
   <Footer />
