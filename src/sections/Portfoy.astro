@@ -61,7 +61,7 @@ const teknolojiler = ['React', 'TypeScript', 'ASP.NET Core', 'SQL Server']
     </article>
 
     <!-- Sektör demoları -->
-    <h3 class="demolar-baslik">Sektörünüze göre örnekler</h3>
+    <h3 id="demolar" class="demolar-baslik">Sektörünüze göre örnekler</h3>
     <ul class="demolar">
       {demolar.map((demo) => (
         <li class="demo">
@@ -179,6 +179,8 @@ const teknolojiler = ['React', 'TypeScript', 'ASP.NET Core', 'SQL Server']
   .demolar-baslik {
     margin: 4rem 0 1.5rem;
     font-size: 1.35rem;
+    /* Bağlantıyla gelinince sabit menünün altında kalmasın: menü yüksekliği + biraz boşluk */
+    scroll-margin-top: 96px;
   }
 
   .demolar {

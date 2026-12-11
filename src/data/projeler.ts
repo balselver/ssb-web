@@ -112,7 +112,7 @@ export const projeler: Proje[] = [
     ],
     oneCikan: true,
     github: 'https://github.com/balselver/ssb-web',
-    canli: 'https://ssbweb.com.tr',
+    
   },
   {
     slug: 'sektor-demolari',
@@ -129,7 +129,7 @@ export const projeler: Proje[] = [
     ],
     guvenlik: [],
     oneCikan: false,
-    canli: '/hizmetler#portfoy',
+    canli: '/hizmetler#demolar',
   },
 ]
 
