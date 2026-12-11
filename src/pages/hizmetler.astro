@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Header from '../components/Header.astro'
+import Hero from '../sections/Hero.astro'
+import Hizmetler from '../sections/Hizmetler.astro'
+import Portfoy from '../sections/Portfoy.astro'
+import Surec from '../sections/Surec.astro'
+import Iletisim from '../sections/Iletisim.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<BaseLayout
+  baslik="Web Sitesi Hizmeti – ssb Web Tasarım"
+  aciklama="Kayseri'deki işletmelere hızlı, mobil uyumlu ve Google'da bulunabilen web siteleri: tanıtım sitesi, QR menü, online randevu."
+>
+  <Header />
+
+  <main id="icerik">
+    <Hero />
+    <Hizmetler />
+    <Portfoy />
+    <Surec />
+    <Iletisim />
+  </main>
+
+  <Footer />
+</BaseLayout>
