@@ -6,6 +6,7 @@ import Giris from '../sections/portfolyo/Giris.astro'
 import Footer from '../components/Footer.astro'
 import { profil } from '../data/profil'
 import Projeler from '../sections/portfolyo/Projeler.astro'
+import Deneyim from '../sections/portfolyo/Deneyim.astro'
 ---
 
 <BaseLayout baslik={`${profil.ad} – ${profil.unvan}`} aciklama={profil.ozet}>
@@ -14,6 +15,7 @@ import Projeler from '../sections/portfolyo/Projeler.astro'
   <main id="icerik">
     <Giris />
     <Projeler/>
+    <Deneyim />
   </main>
 
   <Footer />

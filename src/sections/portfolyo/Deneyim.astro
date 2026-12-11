@@ -1,0 +1,182 @@
+---
+// Deneyim ve eğitim bölümü: stajlar zaman çizelgesi olarak, yanında eğitim ve diller
+import BolumBasligi from '../../components/BolumBasligi.astro'
+import { deneyimler, ayYaz } from '../../data/deneyim'
+import { profil } from '../../data/profil'
+import { diller } from '../../data/yetkinlikler'
+---
+
+<section id="deneyim" class="bolum" aria-labelledby="deneyim-baslik">
+  <div class="kapsayici">
+    <BolumBasligi
+      id="deneyim-baslik"
+      etiket="deneyim"
+      baslik="Deneyim ve eğitim"
+      aciklama="Yazılım geliştirmeden sahada sistem altyapısına kadar staj deneyimlerim."
+    />
+
+    <div class="deneyim">
+      <!-- Zaman çizelgesi: sıralı liste, en yeni en üstte -->
+      <ol class="zaman">
+        {
+          deneyimler.map((d) => (
+            <li class="zaman__oge">
+              <p class="zaman__tarih">
+                <time datetime={d.baslangic}>{ayYaz(d.baslangic)}</time> –{' '}
+                <time datetime={d.bitis}>{ayYaz(d.bitis)}</time> · {d.konum}
+              </p>
+              <h3>{d.rol}</h3>
+              <p class="zaman__kurum">{d.kurum}</p>
+              <ul class="zaman__maddeler">
+                {d.maddeler.map((m) => (
+                  <li>{m}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+
+      <aside class="egitim" aria-labelledby="egitim-baslik">
+        <h3 id="egitim-baslik">Eğitim</h3>
+        <p class="egitim__okul">{profil.egitim.okul}</p>
+        <p>{profil.egitim.bolum} · {profil.egitim.derece}</p>
+        <p class="egitim__yil">Mezuniyet: {profil.egitim.mezuniyet}</p>
+
+        <h3 class="egitim__alt">Diller</h3>
+        <dl class="diller">
+          {
+            diller.map((d) => (
+              <div>
+                <dt>{d.dil}</dt>
+                <dd>{d.seviye}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .deneyim {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  /* Zaman çizelgesi: soldaki dikey çizgi ve noktalar */
+  .zaman {
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+    border-left: 2px solid var(--silik);
+    list-style: none;
+  }
+
+  .zaman__oge {
+    position: relative;
+  }
+
+  .zaman__oge + .zaman__oge {
+    margin-top: 2.5rem;
+  }
+
+  /* Her deneyimin başındaki nokta: çizginin üzerine oturur */
+  .zaman__oge::before {
+    content: "";
+    position: absolute;
+    top: 0.35rem;
+    left: calc(-1.75rem - 7px);
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--yaprak);
+    border-radius: 50%;
+    background: var(--nane);
+  }
+
+  .zaman__tarih {
+    margin-bottom: 0.4rem;
+    font-family: var(--font-kod);
+    font-size: 0.85rem;
+    color: var(--yaprak-koyu);
+  }
+
+  .zaman__oge h3 {
+    margin-bottom: 0.15em;
+    font-size: 1.3rem;
+  }
+
+  .zaman__kurum {
+    font-weight: 500;
+    color: var(--yazi-ikincil);
+  }
+
+  .zaman__maddeler {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--yazi-ikincil);
+  }
+
+  .zaman__maddeler li + li {
+    margin-top: 0.35rem;
+  }
+
+  /* Eğitim kartı */
+  .egitim {
+    padding: 1.5rem;
+    border: 1px solid var(--cizgi);
+    border-radius: 16px;
+    background: var(--beyaz);
+  }
+
+  .egitim h3 {
+    font-size: 1.1rem;
+  }
+
+  .egitim p {
+    margin-bottom: 0.25rem;
+    color: var(--yazi-ikincil);
+  }
+
+  .egitim__okul {
+    font-weight: 500;
+    color: var(--yazi) !important;
+  }
+
+  .egitim__yil {
+    font-family: var(--font-kod);
+    font-size: 0.85rem;
+  }
+
+  .egitim__alt {
+    margin-top: 1.5rem;
+  }
+
+  .diller {
+    margin: 0;
+  }
+
+  .diller div {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.4rem;
+    border-bottom: 1px solid var(--cizgi);
+  }
+
+  .diller div:last-child {
+    border-bottom: 0;
+  }
+
+  .diller dd {
+    margin: 0;
+    color: var(--yazi-ikincil);
+  }
+
+  /* Geniş ekranda zaman çizelgesi solda, eğitim kartı sağda */
+  @media (min-width: 960px) {
+    .deneyim {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+</style>
