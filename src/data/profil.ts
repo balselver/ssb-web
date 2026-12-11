@@ -7,8 +7,8 @@ export const profil = {
   // Ana unvan: kariyer yönü değişince yalnızca burayı güncelleyin
   unvan: 'Full Stack Developer',
 
-  // Unvanın altındaki yön cümlesi: hedefi dürüstçe anlatır
-  odak: 'Siber güvenlik alanında uzmanlaşma yolunda',
+    // Unvanın altındaki yön cümlesi: CV ile aynı dili konuşur
+  odak: 'Siber güvenlik, ağ ve sunucu altyapısı odaklı',
 
   // Ana sayfadaki kısa tanıtım paragrafı
   ozet:

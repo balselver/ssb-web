@@ -7,7 +7,7 @@ export interface Proje {
   slug: string
   ad: string
   // Projenin türü: kart üzerinde etiket olarak görünür
-  tur: 'kisisel' | 'staj' | 'freelance'
+  tur: 'kisisel' | 'staj' | 'freelance' | 'bitirme'
   // Kartta görünen tek cümle
   ozet: string
   // Detayda görünen birkaç cümle
@@ -75,6 +75,22 @@ export const projeler: Proje[] = [
     ],
     oneCikan: true,
     not: 'Şirket projesi olduğu için kod ve ekran görüntüleri paylaşılmıyor.',
+  },
+    {
+    slug: 'rsa-ag-guvenligi',
+    ad: 'RSA Temelli Ağ Güvenlik Uygulaması',
+    tur: 'bitirme',
+    ozet: 'RSA anahtar üretimi, şifreleme ve deşifrelemeyi adım adım gösteren masaüstü uygulaması.',
+    aciklama:
+      'Bitirme projem (Ocak 2025). Açık anahtarlı şifrelemenin her adımını büyük sayılarla uygulamalı olarak gösteriyor.',
+    teknolojiler: ['C#', '.NET', 'Windows Forms', 'BigInteger'],
+    oneCikanlar: [
+      'Anahtar çifti üretimi',
+      'Şifreleme ve deşifrelemenin adım adım gösterimi',
+      'BigInteger ile büyük sayı aritmetiği',
+    ],
+    guvenlik: [],
+    oneCikan: true,
   },
   {
     slug: 'ssb-web',
