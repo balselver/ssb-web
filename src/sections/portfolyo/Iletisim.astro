@@ -1,0 +1,121 @@
+---
+// Portfolyo iletişim bölümü: iş fırsatları ve iş birlikleri için e-posta ve profiller
+// Esnafa yönelik teklif formu /hizmetler sayfasında kalıyor
+import BolumBasligi from '../../components/BolumBasligi.astro'
+import { profil } from '../../data/profil'
+
+// E-posta bağlantısı: konu satırı dolu açılır
+const epostaAdresi = `mailto:${profil.eposta}?subject=${encodeURIComponent('Merhaba Sema')}`
+
+// Boş bırakılan bağlantılar gösterilmez
+const kanallar = [
+  { ad: 'LinkedIn', adres: profil.baglantilar.linkedin, aciklama: 'Deneyimlerim ve bağlantı isteği' },
+  { ad: 'GitHub', adres: profil.baglantilar.github, aciklama: 'Projelerimin kaynak kodları' },
+].filter((k) => k.adres)
+---
+
+<section id="iletisim" class="bolum bolum--koyu" aria-labelledby="iletisim-baslik">
+  <div class="kapsayici">
+    <BolumBasligi
+      id="iletisim-baslik"
+      etiket="iletişim"
+      baslik="Birlikte çalışalım"
+      aciklama="İş fırsatları ve proje iş birlikleri için bana e-postayla ya da LinkedIn'den ulaşabilirsiniz."
+      koyu
+    />
+
+    <a class="eposta" href={epostaAdresi}>{profil.eposta}</a>
+
+    <ul class="kanallar">
+      {
+        kanallar.map((k) => (
+          <li>
+            <a class="kanal" href={k.adres} target="_blank" rel="noopener noreferrer">
+              <span class="kanal__ad">
+                {k.ad}
+                <span aria-hidden="true"> ↗</span>
+              </span>
+              <span class="kanal__aciklama">{k.aciklama}</span>
+              <span class="gorunmez"> (yeni sekmede açılır)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="konum">Konum: {profil.konum}</p>
+  </div>
+</section>
+
+<style>
+  /* Büyük, tıklanabilir e-posta adresi: bölümün ana eylemi */
+  .eposta {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: clamp(1.4rem, 4vw, 2.25rem);
+    font-weight: 500;
+    color: var(--filiz);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    word-break: break-all;
+  }
+
+  .eposta:hover {
+    color: var(--beyaz);
+  }
+
+  .kanallar {
+    display: grid;
+    gap: 1rem;
+    max-width: 640px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kanal {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgb(255 255 255 / 0.15);
+    border-radius: var(--yaricap);
+    background: rgb(255 255 255 / 0.05);
+    color: var(--beyaz);
+    text-decoration: none;
+    transition: border-color var(--gecis), background-color var(--gecis);
+  }
+
+  .kanal:hover {
+    border-color: var(--filiz);
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .kanal__ad {
+    font-weight: 500;
+  }
+
+  .kanal__aciklama {
+    font-size: 0.9rem;
+    color: #A9CDBA;
+  }
+
+  .konum {
+    margin: 2rem 0 0;
+    font-family: var(--font-kod);
+    font-size: 0.85rem;
+    color: #A9CDBA;
+  }
+
+  /* Koyu zeminde odak çerçevesi açık renk olsun */
+  .eposta:focus-visible,
+  .kanal:focus-visible {
+    outline-color: var(--filiz);
+  }
+
+  @media (min-width: 640px) {
+    .kanallar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
