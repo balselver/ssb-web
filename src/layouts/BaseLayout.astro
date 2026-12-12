@@ -3,6 +3,7 @@
 import '@fontsource-variable/space-grotesk'
 import '@fontsource-variable/jetbrains-mono'
 import '../styles/global.css'
+import { profil } from '../data/profil'
 
 interface Props {
   // Sayfa başlığı; verilmezse ana sayfa başlığı kullanılır
@@ -15,12 +16,13 @@ interface Props {
 
 const {
   baslik,
-  aciklama = "Kayseri'deki işletmelere hızlı, mobil uyumlu web siteleri.",
+  // Açıklama verilmezse portfolyo özeti kullanılır
+  aciklama = profil.ozet,
   gorsel = '/og-gorsel.png',
 } = Astro.props
 
-// Sekme başlığı: ana sayfada marka, diğer sayfalarda "Sayfa | ssb"
-const tamBaslik = baslik ? `${baslik} | ssb` : 'ssb · Web Tasarım & Yazılım'
+// Sekme başlığı: ana sayfada ad ve unvan, diğer sayfalarda "Sayfa | ssb"
+const tamBaslik = baslik ? `${baslik} | ssb` : `${profil.ad} – ${profil.unvan}`
 
 // Kanonik adres: site + sayfa yolu; ?dil=en gibi sorgu parametreleri bilerek dahil edilmez
 const kanonik = new URL(Astro.url.pathname, Astro.site).href
@@ -52,7 +54,7 @@ const googleDogrulama = '1tqH9Y6snGaakRilhKN2LAG1rDqqm28847cpxBR3k8k'
 
         <!-- Open Graph: WhatsApp, LinkedIn, Facebook paylaşım kartı -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ssb" />
+    <meta property="og:site_name" content={profil.ad} />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:title" content={tamBaslik} />
     <meta property="og:description" content={aciklama} />

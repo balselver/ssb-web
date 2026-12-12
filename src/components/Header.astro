@@ -1,7 +1,7 @@
 ---
 // Sitenin üst kısmı: logo, gezinme bağlantıları, mobil menü
 import Logo from "./Logo.astro";
-import { menuBaglantilari } from "../data/menu";
+import { menuBaglantilari, hizmetBaglantisi } from "../data/menu";
 ---
 
 <!-- Klavye kullanıcıları için: Tab'a ilk basışta görünür, menüyü atlayıp içeriğe geçirir -->
@@ -70,8 +70,9 @@ import { menuBaglantilari } from "../data/menu";
                     </li>
                 ))}
             </ul>
-            <a class="buton buton--birincil" href="/#iletisim">
-                Teklif al
+            <!-- Web sitesi hizmeti: bilerek ikincil (çerçeveli) düğme, portfolyonun önüne geçmesin -->
+            <a class="buton buton--ikincil" href={hizmetBaglantisi.adres}>
+                {hizmetBaglantisi.metin}
             </a>
         </nav>
     </div>
@@ -177,7 +178,7 @@ import { menuBaglantilari } from "../data/menu";
     }
 
     /* Tablet ve üstü: düğme gizlenir, menü her zaman yatay görünür */
-    @media (min-width: 768px) {
+    @media (min-width: 1024px) {
         .ust__dugme {
             display: none;
         }

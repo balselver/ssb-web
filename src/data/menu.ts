@@ -1,8 +1,11 @@
-// Sitenin bölüm bağlantıları: Header ve Footer burayı kullanır
-// Bu bölümler 2. aşamada ana sayfaya eklenecek
+// Ana sayfanın bölüm bağlantıları: Header ve Footer burayı kullanır
 export const menuBaglantilari = [
-  { metin: 'Hizmetler', adres: '/#hizmetler' },
-  { metin: 'Örnek işler', adres: '/#portfoy' },
-  { metin: 'Süreç', adres: '/#surec' },
+  { metin: 'Projeler', adres: '/#projeler' },
+  { metin: 'Deneyim', adres: '/#deneyim' },
+  { metin: 'Yetkinlikler', adres: '/#yetkinlikler' },
+  { metin: 'Sertifikalar', adres: '/#sertifikalar' },
   { metin: 'İletişim', adres: '/#iletisim' },
 ]
+
+// Web sitesi hizmeti sayfası: menüde ayrı, küçük bir düğme olarak durur
+export const hizmetBaglantisi = { metin: 'Web sitesi hizmeti', adres: '/hizmetler' }

@@ -1,14 +1,15 @@
 ---
-// Sitenin alt kısmı: logo, kısa açıklama, bağlantılar, telif ve yasal bağlantı
+// Sitenin alt kısmı: logo, kısa tanıtım, bağlantılar, telif ve yasal bağlantı
 import Logo from './Logo.astro'
-import { menuBaglantilari } from '../data/menu'
-import { iletisim } from '../data/iletisim'
+import { menuBaglantilari, hizmetBaglantisi } from '../data/menu'
+import { profil } from '../data/profil'
 
-// Profil adresleri: Bionluk adresini kendi profilinizle değiştirin (yoksa satırı silin)
+// Profil adresleri: profil.ts'teki bağlantılar + Bionluk; boş olanlar gösterilmez
 const profiller = [
-  { metin: 'GitHub', adres: 'https://github.com/balselver' },
+  { metin: 'LinkedIn', adres: profil.baglantilar.linkedin },
+  { metin: 'GitHub', adres: profil.baglantilar.github },
   { metin: 'Bionluk', adres: 'https://bionluk.com/balselver' },
-]
+].filter((p) => p.adres)
 
 // Telif yılı: site her derlendiğinde güncellenir
 const yil = new Date().getFullYear()
@@ -18,7 +19,7 @@ const yil = new Date().getFullYear()
   <div class="kapsayici alt__ic">
     <div class="alt__marka">
       <Logo koyu genislik={120} />
-      <p>Kayseri'deki işletmeler için web tasarım ve yazılım.</p>
+      <p>{profil.ad} · {profil.unvan}. Küçük işletmelere web sitesi de hazırlıyorum.</p>
     </div>
 
     <nav aria-label="Alt menü">
@@ -29,6 +30,9 @@ const yil = new Date().getFullYear()
             <a href={baglanti.adres}>{baglanti.metin}</a>
           </li>
         ))}
+        <li>
+          <a href={hizmetBaglantisi.adres}>{hizmetBaglantisi.metin}</a>
+        </li>
       </ul>
     </nav>
 
@@ -36,12 +40,12 @@ const yil = new Date().getFullYear()
       <h2 class="alt__baslik">Bağlantılar</h2>
       <ul class="alt__liste">
         <li>
-          <a href={`mailto:${iletisim.eposta}`}>E-posta</a>
+          <a href={`mailto:${profil.eposta}`}>E-posta</a>
         </li>
-        {profiller.map((profil) => (
+        {profiller.map((p) => (
           <li>
-            <a href={profil.adres} target="_blank" rel="noopener noreferrer">
-              {profil.metin}
+            <a href={p.adres} target="_blank" rel="noopener noreferrer">
+              {p.metin}
             </a>
           </li>
         ))}
@@ -51,7 +55,7 @@ const yil = new Date().getFullYear()
 
   <div class="kapsayici">
     <div class="alt__taban">
-      <p class="alt__telif">© {yil} ssb. Tüm hakları saklıdır.</p>
+      <p class="alt__telif">© {yil} {profil.ad}. Tüm hakları saklıdır.</p>
       <a class="alt__yasal" href="/kvkk">KVKK aydınlatma metni</a>
     </div>
   </div>
