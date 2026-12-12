@@ -1,0 +1,144 @@
+---
+// Yetkinlikler bölümü: gruplar halinde, kariyer yönüyle ilgili gruplar vurgulu
+// "Şu an öğreniyorum" listesi doluysa en altta görünür
+import BolumBasligi from '../../components/BolumBasligi.astro'
+import { yetkinlikler } from '../../data/yetkinlikler'
+import { profil } from '../../data/profil'
+---
+
+<section id="yetkinlikler" class="bolum bolum--beyaz" aria-labelledby="yetkinlikler-baslik">
+  <div class="kapsayici">
+    <BolumBasligi
+      id="yetkinlikler-baslik"
+      etiket="yetkinlikler"
+      baslik="Neler biliyorum"
+      aciklama="Projelerde ve stajlarda kullandığım teknolojiler. Vurgulu gruplar, uzmanlaşmak istediğim alanlar."
+    />
+
+    <ul class="gruplar">
+      {
+        yetkinlikler.map((g) => (
+          <li class:list={['grup', { 'grup--vurgu': g.vurgu }]}>
+            <h3>
+              {g.baslik}
+              {g.vurgu && <span class="grup__rozet">odak</span>}
+            </h3>
+            <ul class="grup__ogeler">
+              {g.ogeler.map((o) => (
+                <li>{o}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      profil.ogreniyorum.length > 0 && (
+        <div class="ogreniyorum">
+          <h3>Şu an öğreniyorum</h3>
+          <ul>
+            {profil.ogreniyorum.map((o) => (
+              <li>{o}</li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .gruplar {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .grup {
+    padding: 1.25rem;
+    border: 1px solid var(--cizgi);
+    border-radius: 14px;
+    background: var(--nane);
+  }
+
+  /* Odak gruplar: koyu zemin, açık yazı */
+  .grup--vurgu {
+    border-color: var(--orman);
+    background: var(--orman);
+    color: var(--beyaz);
+  }
+
+  .grup h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.05rem;
+  }
+
+  .grup__rozet {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--filiz);
+    font-family: var(--font-kod);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--orman);
+  }
+
+  .grup__ogeler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .grup__ogeler li {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--cizgi);
+    border-radius: 999px;
+    background: var(--beyaz);
+    font-size: 0.85rem;
+  }
+
+  .grup--vurgu .grup__ogeler li {
+    border-color: rgb(255 255 255 / 0.2);
+    background: rgb(255 255 255 / 0.08);
+    color: #D3E5DA;
+  }
+
+  .ogreniyorum {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    border: 2px dashed var(--silik);
+    border-radius: 14px;
+  }
+
+  .ogreniyorum h3 {
+    font-size: 1.05rem;
+  }
+
+  .ogreniyorum ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--yazi-ikincil);
+  }
+
+  /* Tablette iki, geniş ekranda dört sütun */
+  @media (min-width: 640px) {
+    .gruplar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .gruplar {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

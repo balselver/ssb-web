@@ -7,6 +7,8 @@ import Footer from '../components/Footer.astro'
 import { profil } from '../data/profil'
 import Projeler from '../sections/portfolyo/Projeler.astro'
 import Deneyim from '../sections/portfolyo/Deneyim.astro'
+import Yetkinlikler from '../sections/portfolyo/Yetkinlikler.astro'
+import Sertifikalar from '../sections/portfolyo/Sertifikalar.astro'
 ---
 
 <BaseLayout baslik={`${profil.ad} – ${profil.unvan}`} aciklama={profil.ozet}>
@@ -16,6 +18,8 @@ import Deneyim from '../sections/portfolyo/Deneyim.astro'
     <Giris />
     <Projeler/>
     <Deneyim />
+    <Yetkinlikler />
+    <Sertifikalar />
   </main>
 
   <Footer />
